@@ -8,7 +8,7 @@ import { StorageFactory, STORAGE_TYPES } from '../storage-adapter.js';
 const LOG_KV_KEY = 'misub_system_logs';
 const LOG_INDEX_KV_KEY = 'misub_system_logs:index';
 const LOG_BUCKET_PREFIX = 'misub_system_logs:';
-const MAX_LOG_ENTRIES = 200;
+const MAX_LOG_ENTRIES = 1000;
 const MAX_LOG_AGE_DAYS = 30;
 const MAX_LOG_AGE_MS = MAX_LOG_AGE_DAYS * 24 * 60 * 60 * 1000;
 const SUCCESS_LOG_COOLDOWN_MS = 5 * 60 * 1000;
@@ -292,7 +292,7 @@ export const LogService = {
 
             return [...logs, ...legacyLogs]
                 .sort((a, b) => b.timestamp - a.timestamp)
-                .slice(0, MAX_LOG_ENTRIES);
+                .slice(0, MAX_VISIBLE_LOG_ENTRIES);
         } catch (error) {
             console.error('[LogService] Failed to get logs:', error);
             return [];
