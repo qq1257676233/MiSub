@@ -276,4 +276,20 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
+@media (min-width: 1024px) {
+    /* 白球相对滑轨定位，保留开关原有的左右滑动 */
+    [data-testid="profiles-section"] :deep(label > input[type="checkbox"] + div) {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    /* 每项只显示「启用」或「公开」，给开关留足宽度 */
+    [data-testid="profiles-section"] :deep(.group > .grid > div:has(label) > span:first-child) {
+        display: none;
+    }
+
+    [data-testid="profiles-section"] :deep(.group > .grid label) {
+        white-space: nowrap;
+    }
+}
 </style>
