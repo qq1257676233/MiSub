@@ -53,7 +53,7 @@
         profilesTotalPages,
         paginatedProfiles,
         changeProfilesPage,
-    } = useProfiles(markDirty);
+    } = useProfiles(markDirty, 16)
 
     // For ProfileModal need access to all subscriptions and nodes
     const { subscriptions } = storeToRefs(dataStore);
@@ -229,3 +229,51 @@
         />
     </div>
 </template>
+<style scoped>
+/* 只调整「我的订阅」的桌面布局，手机沿用原布局 */
+@media (min-width: 1024px) {
+    [data-testid="profiles-section"] :deep(.grid:has(> .list-item-animation)) {
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        gap: 10px;
+    }
+
+    /* 减小每张卡片的留白 */
+    [data-testid="profiles-section"] :deep(.list-item-animation > .group) {
+        min-height: 0;
+        padding: 10px 12px;
+    }
+
+    /* 缩小预览、二维码、编辑、删除按钮的间距 */
+    [data-testid="profiles-section"] :deep(.group > div:first-child button) {
+        padding: 5px;
+    }
+
+    /* 启用、公开排在同一行，访问次数和订阅日志放下一行 */
+    [data-testid="profiles-section"] :deep(.group > .grid) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 10px;
+        margin-top: 8px;
+        padding: 6px 8px;
+    }
+
+    [data-testid="profiles-section"] :deep(.group > .grid > :last-child) {
+        grid-column: 1 / -1;
+    }
+
+    /* 收紧底部「复制订阅」按钮区域 */
+    [data-testid="profiles-section"] :deep(.group > .border-t) {
+        margin-top: 6px;
+        padding-top: 6px;
+    }
+
+    [data-testid="profiles-section"] :deep(.group > .border-t button) {
+        padding-block: 4px;
+    }
+}
+
+@media (min-width: 1280px) {
+    [data-testid="profiles-section"] :deep(.grid:has(> .list-item-animation)) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+</style>
