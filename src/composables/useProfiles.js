@@ -7,7 +7,7 @@ import { getProfileShareIdentifier } from '../utils/profile-link.js';
 import { copyTextToClipboard } from '../utils/clipboard.js';
 import { t } from '../i18n/index.js';
 
-export function useProfiles(markDirty) {
+export function useProfiles(markDirty, profilesItemsPerPage = 6) {
     const { showToast } = useToastStore();
     const dataStore = useDataStore();
     const { profiles, settings } = storeToRefs(dataStore);
@@ -19,7 +19,6 @@ export function useProfiles(markDirty) {
     const showDeleteProfilesModal = ref(false);
 
     const profilesCurrentPage = ref(1);
-    const profilesItemsPerPage = 6;
 
     const searchQuery = ref('');
     const filteredProfiles = computed(() => {
